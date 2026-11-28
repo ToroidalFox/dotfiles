@@ -7,11 +7,16 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     mitos = {
       url = "github:mitos-editor/mitos";
@@ -43,12 +48,13 @@
           inherit inputs username isLinux isDarwin;
         };
         modules = [
-          inputs.nix-flatpak.homeManagerModules.nix-flatpak
           ./modules/common.nix
           ./modules/linux.nix
         ] ++ nixpkgs.lib.optionals preset.development [
           ./modules/development.nix
         ] ++ nixpkgs.lib.optionals preset.desktop [
+          inputs.nix-flatpak.homeManagerModules.nix-flatpak
+          inputs.plasma-manager.homeModules.plasma-manager
           ./modules/desktop-linux.nix
         ];
       };

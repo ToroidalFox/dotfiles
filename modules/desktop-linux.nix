@@ -8,6 +8,8 @@
       "md.obsidian.Obsidian"
       "com.vysp3r.ProtonPlus"
       "com.protonvpn.www"
+      # "org.tenacityaudio.Tenacity"
+      "org.prismlauncher.PrismLauncher"
     ];
   };
 
