@@ -54,8 +54,9 @@
           ./modules/development.nix
         ] ++ nixpkgs.lib.optionals preset.desktop [
           inputs.nix-flatpak.homeManagerModules.nix-flatpak
-          inputs.plasma-manager.homeModules.plasma-manager
           ./modules/desktop-linux.nix
+          inputs.plasma-manager.homeModules.plasma-manager
+          ./modules/plasma.nix
         ];
       };
 
