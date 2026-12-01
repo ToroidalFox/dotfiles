@@ -11,19 +11,26 @@
 
     shortcuts = {
       kwin = {
+        "show-on-mouse-pos" = "Meta+V";
+        "view_actual_size" = "Meta+0";
+        "view_zoom_in" = ["Meta++" "Meta+="];
+        "view_zoom_out" = "Meta+-";
+        
+        "Window Close" = "Alt+F4";
+        "Kill Window" = "Meta+Ctrl+Esc";
         "Overview" = "Meta+Tab";
         "Switch One Desktop Down" = ["Meta+Ctrl+J" "Meta+Ctrl+Down"];
         "Switch One Desktop Up" = ["Meta+Ctrl+K" "Meta+Ctrl+Up"];
-
+        "Activate Window Demanding Attention" = "Meta+Ctrl+A";
 
         "karousel-window-toggle-floating" = "Meta+Space";
         "karousel-cycle-preset-widths" = "Meta+R";
         "karousel-cycle-preset-widths-reverse" = "Meta+Shift+R";
         # karousel focus
-        "karousel-focus-left" = "Meta+H";
-        "karousel-focus-down" = "Meta+J";
-        "karousel-focus-up" = "Meta+K";
-        "karousel-focus-right" = "Meta+L";
+        "karousel-focus-left" = ["Meta+H" "Meta+Left"];
+        "karousel-focus-down" = ["Meta+J" "Meta+Down"];
+        "karousel-focus-up" = ["Meta+K" "Meta+Up"];
+        "karousel-focus-right" = ["Meta+L" "Meta+Right"];
         "karousel-focus-start" = "Meta+Home";
         "karousel-focus-End" = "Meta+End";
         "karousel-focus-1" = "Meta+1";
@@ -37,10 +44,32 @@
         "karousel-focus-9" = "Meta+9";
         "karousel-focus-10" = "Meta+0";
         # karousel move
-        "karousel-window-move-left" = "Meta+Shift+H";
-        "karousel-window-move-down" = "Meta+Shift+J";
-        "karousel-window-move-up" = "Meta+Shift+K";
-        "karousel-window-move-right" = "Meta+Shift+L";
+        "karousel-window-move-left" = ["Meta+Shift+H" "Meta+Shift+Left"];
+        "karousel-window-move-down" = ["Meta+Shift+J" "Meta+Shift+Down"];
+        "karousel-window-move-up" = ["Meta+Shift+K" "Meta+Shift+Up"];
+        "karousel-window-move-right" = ["Meta+Shift+L" "Meta+Shift+Right"];
+      };
+      mediacontrol = {
+        "pausemedia" = "Media Pause";
+        "previousmedia" = "Media Previous";
+        "nextmedia" = "Media Next";
+      };
+      kmix = {
+        "decrease_volume" = "Volume Down";
+        "decrease_volume_small" = "Shift+Volume Down";
+        "increase_volume" = "Volume Up";
+        "increase_volume_small" = "Shift+Volume Up";
+        "mute" = "Volume Mute";
+      };
+      org_kde_powerdevil = {
+        "Decrease Screen Brightness" = "Monitor Brightness Down";
+        "Decrease Screen Brightness Small" = "Shift+Monitor Brightness Down";
+        "Increase Screen Brightness" = "Monitor Brightness Up";
+        "Increase Screen Brightness Small" = "Shift+Monitor Brightness Up";
+        "Decrease Keyboard Brightness" = "Keyboard Brightness Down";
+        "Increase Keyboard Brightness" = "Keyboard Brightness Up";
+        "Power Off" = "Power Off";
+        "Sleep" = "Sleep";
       };
       "services/Alacritty.desktop"._launch = "Meta+N";
     };
