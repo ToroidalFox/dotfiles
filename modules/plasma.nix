@@ -104,7 +104,7 @@
               ];
             };
           }
-          "panelSpacer"
+          { panelSpacer = {}; }
           {
             iconTasks= {
               behavior = {
@@ -114,15 +114,17 @@
               ];
             };
           }
-          "panelSpacer"
+          { panelSpacer = {}; }
           {
             systemTray.items = {
-              shown = [
+              shown = null;
+              # shown = [
 
-              ];
-              hidden = [
+              # ];
+              hidden = null;
+              # hidden = [
                 
-              ];
+              # ];
             };
           }
           {

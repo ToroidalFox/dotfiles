@@ -6,7 +6,13 @@ default:
 edit:
     @$EDITOR .justfile
 
-preset-name := trim(read("current-preset"))
+set-preset preset:
+    echo {{ preset }} > {{ home_dir() }}/.d-tox-preset
+get-current-preset:
+    cat "{{ home_dir() }}/.d-tox-preset"
+alias gcp := get-current-preset
+
+preset-name := trim(read(home_dir() + "/.d-tox-preset"))
 [arg('preset', pattern='min|dev|full')]
 [linux]
 switch preset=preset-name:
