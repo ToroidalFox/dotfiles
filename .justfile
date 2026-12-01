@@ -6,15 +6,16 @@ default:
 edit:
     @$EDITOR .justfile
 
-[arg('name', pattern='min|dev|full')]
+preset-name := read("current-preset")
+[arg('preset', pattern='min|dev|full')]
 [linux]
-switch name="full":
-    home-manager switch --flake .#linux-{{ arch() }}-{{ name }} --option warn-dirty false
+switch preset=preset-name:
+    home-manager switch --flake .#linux-{{ arch() }}-{{ preset }} --option warn-dirty false
 
-[arg('name', pattern='min|dev|full')]
+[arg('preset', pattern='min|dev|full')]
 [macos]
-switch name:
-    home-manager switch --flake .#darwin-{{ arch() }}-{{ name }} --option warn-dirty false
+switch preset=preset-name:
+    home-manager switch --flake .#darwin-{{ arch() }}-{{ preset }} --option warn-dirty false
 
 [linux]
 set-shell shell:
