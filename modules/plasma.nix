@@ -10,8 +10,10 @@
     };
 
     shortcuts = {
-      kwin = {
+      plasmashell = {
         "show-on-mouse-pos" = "Meta+V";
+      };
+      kwin = {
         "view_actual_size" = "Meta+0";
         "view_zoom_in" = ["Meta++" "Meta+="];
         "view_zoom_out" = "Meta+-";
@@ -32,7 +34,7 @@
         "karousel-focus-up" = ["Meta+K" "Meta+Up"];
         "karousel-focus-right" = ["Meta+L" "Meta+Right"];
         "karousel-focus-start" = "Meta+Home";
-        "karousel-focus-End" = "Meta+End";
+        "karousel-focus-end" = "Meta+End";
         "karousel-focus-1" = "Meta+1";
         "karousel-focus-2" = "Meta+2";
         "karousel-focus-3" = "Meta+3";
@@ -42,7 +44,6 @@
         "karousel-focus-7" = "Meta+7";
         "karousel-focus-8" = "Meta+8";
         "karousel-focus-9" = "Meta+9";
-        "karousel-focus-10" = "Meta+0";
         # karousel move
         "karousel-window-move-left" = ["Meta+Shift+H" "Meta+Shift+Left"];
         "karousel-window-move-down" = ["Meta+Shift+J" "Meta+Shift+Down"];
@@ -68,7 +69,7 @@
         "Increase Screen Brightness Small" = "Shift+Monitor Brightness Up";
         "Decrease Keyboard Brightness" = "Keyboard Brightness Down";
         "Increase Keyboard Brightness" = "Keyboard Brightness Up";
-        "Power Off" = "Power Off";
+        "PowerOff" = "Power Off";
         "Sleep" = "Sleep";
       };
       "services/Alacritty.desktop"._launch = "Meta+N";
@@ -94,8 +95,16 @@
             };
           }
           {
-            panelSpacer = {};
+            systemMonitor = {
+              displayStyle = "org.kde.ksysguard.barchart";
+              sensors = [
+                { name = "cpu/all/usage"; color = "255,255,255"; label = "CPU"; }
+                { name = "memory/physical/usedPercent"; color = "255,255,255"; label = "RAM"; }
+                { name = "gpu/all/usage"; color = "255,255,255"; label = "GPU"; }
+              ];
+            };
           }
+          "panelSpacer"
           {
             iconTasks= {
               behavior = {
@@ -105,9 +114,7 @@
               ];
             };
           }
-          {
-            panelSpacer = {};
-          }
+          "panelSpacer"
           {
             systemTray.items = {
               shown = [
