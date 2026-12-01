@@ -6,7 +6,7 @@ default:
 edit:
     @$EDITOR .justfile
 
-preset-name := read("current-preset")
+preset-name := trim(read("current-preset"))
 [arg('preset', pattern='min|dev|full')]
 [linux]
 switch preset=preset-name:
