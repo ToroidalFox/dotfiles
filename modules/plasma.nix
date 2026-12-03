@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  systemd.user.sessionVariables.PATH = "/usr/lib64/qt6/bin:\${PATH}";
+  home.packages = [ pkgs.kdePackages.qttools ];
   programs.plasma = {
     enable = true;
 
@@ -11,7 +13,7 @@
 
     shortcuts = {
       plasmashell = {
-        "show-on-mouse-pos" = "Meta+V";
+        "show-on-mouse-pos" = "Meta+Ctrl+Shift+V";
       };
       kwin = {
         "view_actual_size" = "Meta+0";
@@ -77,6 +79,21 @@
 
     workspace = {
       
+    };
+
+    kwin = {
+      edgeBarrier = 50;
+      cornerBarrier = true;
+    };
+
+    kscreenlocker = {
+      autoLock = false;
+      timeout = 60;
+      passwordRequiredDelay = 10;
+      appearance = {
+        wallpaper = null;
+        wallpaperPictureOfTheDay.provider = "apod";
+      };
     };
 
     panels = [

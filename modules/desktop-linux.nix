@@ -1,6 +1,9 @@
 { pkgs, ... }:
 
 {
+  home.packages = with pkgs; [
+    android-tools
+  ];
   services.flatpak = {
     enable = true;
 

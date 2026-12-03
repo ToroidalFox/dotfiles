@@ -10,3 +10,7 @@ just ghrk ID
 jj git clone ghID:ToroidalFox/dotfiles.git .dotfiles
 cd .dotfiles
 ```
+
+## Note
+
+Requires `qdbus` for `desktop` flag (included in `full` preset) which might need some `PATH` manipulation.
