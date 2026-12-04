@@ -1,7 +1,13 @@
 { pkgs, ... }:
 
 {
-  systemd.user.sessionVariables.PATH = "/usr/lib64/qt6/bin:\${PATH}";
+  home.sessionPath = ["/usr/lib64/qt6/bin"];
+  # xdg.configFile."plasma-workspace/env/10-plasma-manager-qdbus-hack.sh" = {
+  #   executable = true;
+  #   text = ''
+  #     export PATH="/usr/lib64/qt6/bin:$HOME/.local/bin:$PATH"
+  #   '';
+  # };
   home.packages = [ pkgs.kdePackages.qttools ];
   programs.plasma = {
     enable = true;
