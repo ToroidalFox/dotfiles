@@ -23,6 +23,15 @@ switch preset=preset-name:
 switch preset=preset-name:
     home-manager switch --flake .#darwin-{{ arch() }}-{{ preset }} --option warn-dirty false
 
+[confirm]
+mitos-update:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$HOME/.dotfiles"
+    nix flake update mitos
+    just switch
+    systemctl poweroff
+
 [linux]
 set-shell shell:
     #!/usr/bin/env bash
