@@ -78,7 +78,13 @@
         "Increase Keyboard Brightness" = "Keyboard Brightness Up";
         "PowerOff" = "Power Off";
         "Sleep" = "Sleep";
+        "powerProfile" = "Battery";
       };
+      "services/org.kde.konsole.desktop".launch = "none";
+      "services/org.kde.krunner.desktop"._launch = ["Search" "Alt+F2"];
+      "services/org.kde.kscreen.desktop".ShowOSD = "Display";
+      "services/org.kde.plasma-systemmonitor.desktop"._launch = "none";
+      "services/systemsettings.desktop".launch = ["Tools" "Meta+Shift+S"];
       "services/Alacritty.desktop"._launch = "Meta+N";
     };
 
@@ -110,6 +116,8 @@
         alignment = "center";
         opacity = "translucent";
         hiding = "none";
+        # look into /usr/share/plasma/plasmoids for widget names
+        # for widget configs, https://github.com/nix-community/plasma-manager/blob/trunk/modules/widgets or ~/.config/plasma-org.kde.plasma.desktop-appletsrc
         widgets = [
           {
             kickoff = {
@@ -120,9 +128,9 @@
             systemMonitor = {
               displayStyle = "org.kde.ksysguard.barchart";
               sensors = [
-                { name = "cpu/all/usage"; color = "255,255,255"; label = "CPU"; }
-                { name = "memory/physical/usedPercent"; color = "255,255,255"; label = "RAM"; }
-                { name = "gpu/all/usage"; color = "255,255,255"; label = "GPU"; }
+                { name = "cpu/all/usage"; color = "224,31,31"; label = "CPU"; }
+                { name = "memory/physical/usedPercent"; color = "31,223,31"; label = "RAM"; }
+                { name = "gpu/all/usage"; color = "31,31,223"; label = "GPU"; }
               ];
             };
           }
@@ -130,6 +138,7 @@
           {
             iconTasks= {
               behavior = {
+                grouping.method = "none";
                 sortingMethod = "byHorizontalPosition";
               };
               launchers = [
@@ -139,19 +148,21 @@
           { panelSpacer = {}; }
           {
             systemTray.items = {
-              shown = null;
-              # shown = [
-
-              # ];
-              hidden = null;
-              # hidden = [
-                
-              # ];
+              shown = [
+                "org.kde.plasma.volume"
+              ];
+              hidden = [
+                "org.kde.plasma.weather"
+              ];
+              extra = [
+                "org.kde.plasma.clipboard"
+              ];
             };
           }
           {
             digitalClock = {
               time.format = "24h";
+              date.format = "isoDate";
             };
           }
         ];
