@@ -24,7 +24,7 @@ switch preset=preset-name:
     home-manager switch --flake .#darwin-{{ arch() }}-{{ preset }} --option warn-dirty false
 
 [confirm]
-mitos-update:
+switch-shutdown:
     #!/usr/bin/env bash
     set -euo pipefail
     cd "$HOME/.dotfiles"

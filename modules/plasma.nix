@@ -7,7 +7,7 @@
       export PATH="/usr/lib64/qt6/bin:$HOME/.local/bin:$PATH"
     '';
   };
-  home.packages = [ pkgs.kdePackages.qttools ];
+  # home.packages = [ pkgs.kdePackages.qttools ];
   programs.plasma = {
     enable = true;
 
