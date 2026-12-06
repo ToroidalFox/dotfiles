@@ -80,6 +80,7 @@
         "Sleep" = "Sleep";
         "powerProfile" = "Battery";
       };
+      "services/org.kde/dolphin.desktop"._launch = "Meta+C";
       "services/org.kde.konsole.desktop".launch = "none";
       "services/org.kde.krunner.desktop"._launch = ["Search" "Alt+F2"];
       "services/org.kde.kscreen.desktop".ShowOSD = "Display";
@@ -128,10 +129,13 @@
             systemMonitor = {
               displayStyle = "org.kde.ksysguard.barchart";
               sensors = [
-                { name = "cpu/all/usage"; color = "224,31,31"; label = "CPU"; }
-                { name = "memory/physical/usedPercent"; color = "31,223,31"; label = "RAM"; }
-                { name = "gpu/all/usage"; color = "31,31,223"; label = "GPU"; }
+                { name = "cpu/all/usage"; color = "191,72,72"; label = "CPU"; }
+                { name = "memory/physical/usedPercent"; color = "72,191,72"; label = "RAM"; }
+                { name = "gpu/all/usage"; color = "72,72,191"; label = "GPU"; }
               ];
+              settings = {
+                Appearance.updateRateLimit = 1000;
+              };
             };
           }
           { panelSpacer = {}; }
@@ -150,13 +154,33 @@
             systemTray.items = {
               shown = [
                 "org.kde.plasma.volume"
+                "org.kde.plasma.networkmanagement"
+                "org.kde.plasma.bluetooth"
+                "org.kde.plasma.mediacontroller"
+                "org.kde.plasma.notifications"
+                "org.kde.plasma.manage-inputmethod"
+                "org.kde.plasma.keyboardindicator"
+                "org.kde.kdeconnect"
               ];
               hidden = [
                 "org.kde.plasma.weather"
+                "org.kde.plasma.dwellclicker"
+                "org.kde.plasma.vault"
+                "org.kde.plasma.keyboardlayout"
               ];
               extra = [
                 "org.kde.plasma.clipboard"
+                "org.kde.plasma.battery"
+                "org.kde.plasma.cameraindicator"
+                "org.kde.plasma.printmanager"
+                "org.kde.plasma.battery"
+                "org.kde.plasma.brightness"
+                "org.kde.plasma.devicenotifier"
+                "org.kde.plasma.kscreen"
               ];
+              config = {
+                battery.showPercentage = true;
+              };
             };
           }
           {
