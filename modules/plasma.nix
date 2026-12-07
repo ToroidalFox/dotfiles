@@ -178,7 +178,7 @@
                 "org.kde.plasma.devicenotifier"
                 "org.kde.plasma.kscreen"
               ];
-              config = {
+              configs = {
                 battery.showPercentage = true;
               };
             };

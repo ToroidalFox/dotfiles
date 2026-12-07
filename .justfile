@@ -90,10 +90,11 @@ ghrk id:
         chown "$TARGET_USER:$(id -gn "$TARGET_USER")" "$SSH_DIR/config"
     fi
     cat << EOF >> $SSH_DIR/config
-
     Host gh{{ id }}
         User git
         HostName github.com
         IdentityFile ~/.ssh/$KEY_NAME
         IdentitiesOnly yes
+        KexAlgorithms mlkem768x25519-sha256
+
     EOF

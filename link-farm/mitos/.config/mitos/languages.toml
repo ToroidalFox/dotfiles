@@ -28,7 +28,7 @@ language-servers = [
 [[language]]
 name = "python"
 auto-format = true
-language-servers = ["ruff", { name = "pyright", except-features = ["format"] }]
+# language-servers = ["ruff", { name = "pyright", except-features = ["format"] }]
 
 [language-server.ruff]
 command = "ruff"

@@ -1,17 +1,25 @@
 { inputs, pkgs, username, isLinux, isDarwin, ... }:
 
+let
+  rustToolchain = pkgs.rust-bin.stable.latest.default.override {
+    extensions = [ "rust-src" "rust-analyzer" ];
+  };
+in
 {
   home.packages = with pkgs; [
+    flake-edit
     tombi
     # opencode
     rtk
-    vscode-langservers-extracted
-    ruff
-    rustup
+    rustToolchain
     clang
     clang-tools
     meson
     ninja
+    vscode-langservers-extracted
+    uv
+    ruff
+    ty
   ] ++ pkgs.lib.optionals isLinux (with pkgs; [
     mold
   ]);

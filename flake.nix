@@ -18,6 +18,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     mitos = {
       url = "github:mitos-editor/mitos";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -43,6 +47,7 @@
         pkgs = import nixpkgs {
           inherit system;
           config.allowUnfree = true;
+          overlays = [ (import inputs.rust-overlay) ];
         };
         extraSpecialArgs = {
           inherit inputs username isLinux isDarwin;

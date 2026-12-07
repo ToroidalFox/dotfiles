@@ -31,6 +31,7 @@ in
     btop
     eza
     trash-cli
+    mosh
   ] ++ [
     inputs.mitos.packages.${currentPlatform}.default
   ];
@@ -49,9 +50,11 @@ in
     syntaxHighlighting.enable = true;
 
     history = {
-        size = 10000;
-        save = 1000000;
-      };
+      size = 10000;
+      save = 1000000;
+      ignoreDups = true;
+      ignoreSpace = true;
+    };
 
     shellAliases = {
       sudo = "sudo env PATH=$PATH";
@@ -71,18 +74,46 @@ in
     siteFunctions = {
       justemplate = ''
         if [ ! -f .justfile ]; then cat << EOF > .justfile
-[private]
-default:
-    @just --list --unsorted
+        [private]
+        default:
+            @just --list --unsorted
 
-[private]
-edit:
-    @\$EDITOR .justfile
-EOF
+        [private]
+        edit:
+            @\$EDITOR .justfile
+        EOF
         fi
       '';
+      jjco = ''
+        local function_name="jjco"
+        local old_host=''${1:?usage: $function_name OLD_HOST NEW_HOST [REMOTE]}
+        local new_host=''${2:?usage: $function_name OLD_HOST NEW_HOST [REMOTE]}
+        local remote=''${3:-origin}
+        local url host
+
+        url=$(jj git remote list | awk -v r="$remote" '$1 == r { sub(/^[^ \t]+[ \t]+/, ""); print; exit }')
+        [[ -n $url ]] || { echo "$function_name: no remote '$remote'" >&2; return 1; }
+
+        if [[ $url == *://* ]]; then host=$\{url#*://\}; else host=$url; fi
+        host=''${host%%[/:]*}   # strip path and port
+        host=''${host##*@}      # strip user@
+
+        if [[ $host != "$old_host" ]]; then
+          echo "$function_name: '$remote' host is '$host', not '$old_host'" >&2
+          return 1
+        fi
+
+        jj git remote set-url "$remote" "''${url/"$host"/"$new_host"}"
+      '';
     };
+
+    defaultKeymap = "emacs";
     initContent = ''
+      bindkey '^[[1;5D' backward-word
+      bindkey '^[[H'    beginning-of-line
+      bindkey '^[[1;5C' forward-word
+      bindkey '^[[F'    end-of-line
+
       zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
       zmodload zsh/zpty
 
@@ -206,10 +237,17 @@ EOF
             {bind = {_args = ["Ctrl T"]; SwitchToMode = "Tab";};}
           ];};}
           {tab._children = [
+            {bind = {_args = ["r"]; _children = [{SwitchToMode = "RenameTab";} {TabNameInput={};}];};}
+            {bind = {_args = ["Shift h"]; MoveTab = "Left";};}
+            {bind = {_args = ["Shift l"]; MoveTab = "Right";};}
             {bind = {_args = ["Ctrl T"]; SwitchToMode = "Normal";};}
             {bind = {_args = ["n"]; _children = [{NewTab = {};} {SwitchToMode = "Normal";}];};}
             {bind = {_args = ["x"]; _children = [{CloseTab = {};} {SwitchToMode = "Normal";}];};}
             {bind = {_args = ["Tab"]; ToggleTab = {};};}
+          ];}
+          {renametab._children = [
+            {bind = {_args = ["Enter" "Esc"]; SwitchToMode = "Normal";};}
+            {bind = {_args = ["Ctrl z"]; _children = [{UndoRenameTab = {};} {SwitchToMode = "Normal";}];};}
           ];}
 
           # scroll mode (includes search)
