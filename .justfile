@@ -12,7 +12,8 @@ get-current-preset:
     cat "{{ home_dir() }}/.d-tox-preset"
 alias gcp := get-current-preset
 
-preset-name := trim(read(home_dir() + "/.d-tox-preset"))
+preset-file-path := home_dir() + "/.d-tox-preset"
+preset-name := if path_exists(preset-file-path) == "true" { trim(read(home_dir() + "/.d-tox-preset")) } else { "min" }
 [arg('preset', pattern='min|dev|full')]
 [linux]
 switch preset=preset-name:
