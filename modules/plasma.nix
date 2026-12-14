@@ -1,5 +1,8 @@
-{ pkgs, ... }:
+{ config, ... }:
 
+let
+  link-farm = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/link-farm/${path}";
+in
 {
   xdg.configFile."plasma-workspace/env/10-plasma-manager-qdbus-hack.sh" = {
     executable = true;
@@ -7,6 +10,7 @@
       export PATH="/usr/lib64/qt6/bin:$HOME/.local/bin:$PATH"
     '';
   };
+  home.file.".local/share/kwin".source = link-farm "kwin-modules/.local/share/kwin";
   # home.packages = [ pkgs.kdePackages.qttools ];
   programs.plasma = {
     enable = true;
@@ -16,16 +20,18 @@
       repeatRate = 40;
     };
 
+    # reference: ~/.config/kglobalshortcutsrc
     shortcuts = {
       plasmashell = {
         "show-on-mouse-pos" = "Meta+Ctrl+Shift+V";
+        "manage activities" = "none";
       };
       kwin = {
         "view_actual_size" = "Meta+0";
         "view_zoom_in" = ["Meta++" "Meta+="];
         "view_zoom_out" = "Meta+-";
         
-        "Window Close" = "Alt+F4";
+        "Window Close" = ["Alt+F4" "Ctrl+Q"];
         "Kill Window" = "Meta+Ctrl+Esc";
         "Overview" = "Meta+Tab";
         "Switch One Desktop Down" = ["Meta+Ctrl+J" "Meta+Ctrl+Down"];
@@ -33,6 +39,7 @@
         "Activate Window Demanding Attention" = "Meta+Ctrl+A";
 
         "karousel-window-toggle-floating" = "Meta+Space";
+        "karousel-grid-scroll-focused" = "Meta+Z";
         "karousel-cycle-preset-widths" = "Meta+R";
         "karousel-cycle-preset-widths-reverse" = "Meta+Shift+R";
         # karousel focus
@@ -90,12 +97,17 @@
     };
 
     workspace = {
-      
+      wallpaper = null;
+      wallpaperPictureOfTheDay.provider = "apod";
     };
 
     kwin = {
       edgeBarrier = 50;
       cornerBarrier = true;
+      effects = {
+        translucency.enable = true;
+        dimInactive.enable = true;
+      };
     };
 
     kscreenlocker = {
@@ -104,7 +116,7 @@
       passwordRequiredDelay = 10;
       appearance = {
         wallpaper = null;
-        wallpaperPictureOfTheDay.provider = "apod";
+        wallpaperPictureOfTheDay.provider = "bing";
       };
     };
 
@@ -194,7 +206,26 @@
     ];
 
     window-rules = [
-      
+      {
+        description = "Firefox Picture-in-Picture AoT";
+        match = {
+          window-class = {
+            value = "firefox org.mozilla.firefox";
+            type = "exact";
+            match-whole = true;
+          };
+          title = {
+            value = "Picture-in-Picture";
+            type = "exact";
+          };
+        };
+        apply = {
+          above = {
+            value = true;
+            apply = "initially";
+          };
+        };
+      }
     ];
 
     powerdevil = {
