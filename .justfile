@@ -29,8 +29,8 @@ switch preset=preset-name:
 switch-shutdown:
     #!/usr/bin/env bash
     set -euo pipefail
+    sudo dnf upgrade --refresh
     cd "$HOME/.dotfiles"
-    nix flake update mitos
     just switch
     systemctl poweroff
 

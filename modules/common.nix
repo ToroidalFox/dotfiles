@@ -179,8 +179,8 @@ in
             {bind = {_args = ["Ctrl Q"]; Quit = {};};}
             {bind = {_args = ["Ctrl Tab" "Alt l"]; GoToNextTab = {};};}
             {bind = {_args = ["Ctrl Shift Tab" "Alt h"]; GoToPreviousTab = {};};}
-            {bind = {_args = ["Alt h" "Alt Left"]; MoveFocus = "Left";};}
-            {bind = {_args = ["Alt l" "Alt Right"]; MoveFocus = "Right";};}
+            {bind = {_args = ["Alt h" "Alt Left"]; MoveFocusOrTab = "Left";};}
+            {bind = {_args = ["Alt l" "Alt Right"]; MoveFocusOrTab = "Right";};}
             {bind = {_args = ["Alt j" "Alt Down"]; MoveFocus = "Down";};}
             {bind = {_args = ["Alt k" "Alt Up"]; MoveFocus = "Up";};}
             {bind = {_args = ["Alt 1"]; GoToTab = 1;};}
@@ -193,8 +193,6 @@ in
             {bind = {_args = ["Alt 8"]; GoToTab = 8;};}
             {bind = {_args = ["Alt 9"]; GoToTab = 9;};}
             {bind = {_args = ["Alt 0"]; GoToTab = 10;};}
-            {bind = {_args = ["Alt h"]; GoToPreviousTab = {};};}
-            {bind = {_args = ["Alt l"]; GoToNextTab = {};};}
           ];};}
           {shared_except = {_args = ["normal" "locked"]; _children = [
             {bind = {_args = ["Esc"]; SwitchToMode = "Normal";};}

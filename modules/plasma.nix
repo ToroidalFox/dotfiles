@@ -182,6 +182,17 @@ in
                 "org.kde.plasma.keyboardlayout"
               ];
               extra = [
+                # buggy mess workaround for shown&extra
+                "org.kde.plasma.volume"
+                "org.kde.plasma.networkmanagement"
+                "org.kde.plasma.bluetooth"
+                "org.kde.plasma.mediacontroller"
+                "org.kde.plasma.notifications"
+                "org.kde.plasma.manage-inputmethod"
+                "org.kde.plasma.keyboardindicator"
+                "org.kde.kdeconnect"
+
+                # extra
                 "org.kde.plasma.clipboard"
                 "org.kde.plasma.battery"
                 "org.kde.plasma.cameraindicator"

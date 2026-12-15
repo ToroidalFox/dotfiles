@@ -37,4 +37,10 @@ in
     });
   };
   home.sessionPath = ["$CARGO_HOME/config.toml"];
+  programs.ty = {
+    enable = true;
+    settings = {
+      project-manager.script = "uv";
+    };
+  };
 }
