@@ -6,6 +6,7 @@ default:
 edit:
     @$EDITOR .justfile
 
+[arg('preset', pattern='min|dev|full')]
 set-preset preset:
     echo {{ preset }} > {{ home_dir() }}/.d-tox-preset
 get-current-preset:
