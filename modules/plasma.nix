@@ -87,8 +87,10 @@ in
         "Sleep" = "Sleep";
         "powerProfile" = "Battery";
       };
+      "services/systemsettings.desktop"._launch = "Tools";
+      "services/org.kde.spectacle.desktop".RecordRegion = "none";
       "services/org.mozilla.firefox.desktop"._launch = "Meta+W";
-      "services/org.kde/dolphin.desktop"._launch = "Meta+B";
+      "services/org.kde.dolphin.desktop"._launch = "Meta+B";
       "services/org.kde.konsole.desktop".launch = "none";
       "services/org.kde.krunner.desktop"._launch = ["Search" "Alt+F2"];
       "services/org.kde.kscreen.desktop".ShowOSD = "Display";

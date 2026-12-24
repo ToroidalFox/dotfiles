@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  xdg.autostart.enable = true;
+
   home.packages = with pkgs; [
     sshs
     android-tools
@@ -126,6 +128,18 @@
         magenta = "#885488";
         white = "#e6e6e6";
       };
+    };
+  };
+
+  programs.keepassxc = {
+    enable = true;
+    autostart = true;
+    settings.GUI = {
+      ShowTrayIcon = true;
+      TrayIconAppearance = "monochrome-dark";
+      MinimizeToTray = true;
+      MinimizeOnClose = true;
+      MinimizeOnStartup = true;
     };
   };
 }

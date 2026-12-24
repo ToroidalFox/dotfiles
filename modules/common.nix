@@ -6,7 +6,7 @@ let
 in
 {
   targets.genericLinux.enable = true;
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
   home.username = username;
   home.homeDirectory = if isDarwin then "/Users/${username}" else "/home/${username}";
   programs.home-manager.enable = true;
@@ -72,6 +72,9 @@ in
     };
 
     siteFunctions = {
+      zja = ''
+        zellij attach --create "''${1:-main}"
+      '';
       justemplate = ''
         if [ ! -f .justfile ]; then cat << EOF > .justfile
         [private]
