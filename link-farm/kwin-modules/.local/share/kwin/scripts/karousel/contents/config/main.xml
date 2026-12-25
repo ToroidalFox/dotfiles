@@ -86,6 +86,11 @@
         <entry name="windowRules" type="String">
             <default>[
     {
+        "class": "org\\.mozilla\\.firefox",
+        "caption": "Picture-in-Picture",
+        "tile": false
+    },
+    {
         "class": "(org\\.kde\\.)?plasmashell",
         "tile": false
     },

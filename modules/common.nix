@@ -11,6 +11,11 @@ in
   home.homeDirectory = if isDarwin then "/Users/${username}" else "/home/${username}";
   programs.home-manager.enable = true;
 
+  nix.package = pkgs.lib.mkDefault pkgs.nix;
+  nix.settings = {
+    warn-dirty = false;
+  };
+
   home.packages = with pkgs; [
     zsh
     starship

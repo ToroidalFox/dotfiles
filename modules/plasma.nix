@@ -101,8 +101,13 @@ in
 
     workspace = {
       wallpaper = null;
-      wallpaperPictureOfTheDay.provider = "apod";
+      wallpaperPictureOfTheDay.provider = "simonstalenhag";
+      wallpaperFillMode = "preserveAspectCrop";
     };
+
+    # kscreenlocker has no fill-mode option in plasma-manager, set it directly.
+    # 2 = preserveAspectCrop (Scaled and Cropped)
+    configFile.kscreenlockerrc."Greeter/Wallpaper/org.kde.potd/General".FillMode = 2;
 
     kwin = {
       edgeBarrier = 50;
@@ -171,17 +176,25 @@ in
                 "org.kde.plasma.volume"
                 "org.kde.plasma.networkmanagement"
                 "org.kde.plasma.bluetooth"
-                "org.kde.plasma.mediacontroller"
                 "org.kde.plasma.notifications"
-                "org.kde.plasma.manage-inputmethod"
                 "org.kde.plasma.keyboardindicator"
                 "org.kde.kdeconnect"
+
+                # StatusNotifier apps
+                "steam"
+                "KeePassXC"
+                "overgrive"
               ];
               hidden = [
-                "org.kde.plasma.weather"
                 "org.kde.plasma.dwellclicker"
                 "org.kde.plasma.vault"
                 "org.kde.plasma.keyboardlayout"
+                "org.kde.plasma.mediacontroller"
+                "org.kde.plasma.manage-inputmethod"
+                "org.kde.plasma.clipboard"
+
+                # StatusNotifier apps
+                "Sunshine"
               ];
               extra = [
                 # buggy mess workaround for shown&extra
@@ -199,7 +212,6 @@ in
                 "org.kde.plasma.battery"
                 "org.kde.plasma.cameraindicator"
                 "org.kde.plasma.printmanager"
-                "org.kde.plasma.battery"
                 "org.kde.plasma.brightness"
                 "org.kde.plasma.devicenotifier"
                 "org.kde.plasma.kscreen"
@@ -244,9 +256,10 @@ in
 
     powerdevil = {
       AC = {
+        autoSuspend.action = "nothing";
         dimDisplay.enable = true;
-        dimDisplay.idleTimeout = 3600; # 1hr
-        turnOffDisplay.idleTimeout = "never";
+        dimDisplay.idleTimeout = 1800; # 30min
+        turnOffDisplay.idleTimeout = 7200; # 2hr
         inhibitLidActionWhenExternalMonitorConnected = true;
         powerButtonAction = "showLogoutScreen";
       };

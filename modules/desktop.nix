@@ -134,12 +134,32 @@
   programs.keepassxc = {
     enable = true;
     autostart = true;
-    settings.GUI = {
-      ShowTrayIcon = true;
-      TrayIconAppearance = "monochrome-dark";
-      MinimizeToTray = true;
-      MinimizeOnClose = true;
-      MinimizeOnStartup = true;
+    settings = {
+      Browser = {
+        Enabled = true;
+        # Native messaging manifests are managed by Home Manager below.
+        UpdateBinaryPath = false;
+      };
+      GUI = {
+        ShowTrayIcon = true;
+        TrayIconAppearance = "monochrome-dark";
+        MinimizeToTray = true;
+        MinimizeOnClose = true;
+        MinimizeOnStartup = true;
+      };
     };
+  };
+
+  # Both browsers are managed outside Nix (see PACKAGES.md); enabling the
+  # modules with package = null only installs the native messaging manifests
+  # wired up by programs.keepassxc.
+  programs.firefox = {
+    enable = true;
+    package = null;
+  };
+
+  programs.chromium = {
+    enable = true;
+    package = null;
   };
 }

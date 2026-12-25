@@ -8,6 +8,7 @@ in
 {
   home.packages = [
     pkgs.rclone
+    pkgs.pumpkin
   ];
 
   services.flatpak = {
