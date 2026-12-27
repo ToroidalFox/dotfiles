@@ -143,6 +143,23 @@ in
       fi
     '';
   };
+  programs.yazi = {
+    enable = true;
+    enableZshIntegration = true;
+    plugins."jump-to-char" = pkgs.yaziPlugins.jump-to-char.overrideAttrs (old: {
+      postPatch = ''
+        substituteInPlace jump-to-char.yazi/main.lua \
+          --replace-fail '{ "^" .. kw }' '{ "^" .. kw, insensitive = true }'
+      '';
+    });
+    keymap.mgr.prepend_keymap = [
+      {
+        on = ";";
+        run = "plugin jump-to-char";
+        desc = "Jump to char";
+      }
+    ];
+  };
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
