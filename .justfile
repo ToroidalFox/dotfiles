@@ -6,61 +6,41 @@ default:
 edit:
     @$EDITOR .justfile
 
-[arg('preset', pattern='min|dev|full')]
+presets := 'min|dev|full'
+preset-file-path := home_dir() + "/.d-tox-preset"
+preset-name := if path_exists(preset-file-path) == "true" { trim(read(preset-file-path)) } else { "min" }
+flake-target := if os() == "macos" { "darwin" } else { "linux" }
+
+[arg('preset', pattern=presets)]
+[doc('Set default preset (' + presets + ')')]
 set-preset preset:
-    echo {{ preset }} > {{ home_dir() }}/.d-tox-preset
+    echo {{ preset }} > "{{ preset-file-path }}"
+
+# Print current preset
 get-current-preset:
-    cat "{{ home_dir() }}/.d-tox-preset"
+    cat "{{ preset-file-path }}"
 alias gcp := get-current-preset
 
-preset-file-path := home_dir() + "/.d-tox-preset"
-preset-name := if path_exists(preset-file-path) == "true" { trim(read(home_dir() + "/.d-tox-preset")) } else { "min" }
-[arg('preset', pattern='min|dev|full')]
-[linux]
+# Switch home-manager config
+[arg('preset', pattern=presets)]
 switch preset=preset-name:
-    home-manager switch --flake .#linux-{{ arch() }}-{{ preset }} --option warn-dirty false
+    home-manager switch --flake .#{{ flake-target }}-{{ arch() }}-{{ preset }} --option warn-dirty false
 
-[arg('preset', pattern='min|dev|full')]
-[macos]
-switch preset=preset-name:
-    home-manager switch --flake .#darwin-{{ arch() }}-{{ preset }} --option warn-dirty false
-
+# Upgrade, switch, and power off
 [confirm]
+[linux]
 switch-shutdown:
     #!/usr/bin/env bash
     set -euo pipefail
     sudo dnf upgrade --refresh
-    cd "$HOME/.dotfiles"
+    cd "{{ justfile_directory() }}"
     just switch
     systemctl poweroff
 
-[linux]
-set-shell shell:
-    #!/usr/bin/env bash
-    set -euo pipefail
-
-    SHELL_PATH="${HOME}/.nix-profile/bin/{{ shell }}"
-
-    if [[ ! -x "$SHELL_PATH" ]]; then
-      echo "Error: $SHELL_PATH does not exist or is not executable" >&2
-      exit 1
-    fi
-
-    # Add to /etc/shells only if not already present
-    if ! grep -qxF "$SHELL_PATH" /etc/shells; then
-      echo "Adding $SHELL_PATH to /etc/shells"
-      echo "$SHELL_PATH" | sudo tee -a /etc/shells > /dev/null
-    else
-      echo "$SHELL_PATH is already in /etc/shells"
-    fi
-
-    # Change the login shell
-    echo "Setting default shell to $SHELL_PATH"
-    sudo chsh -s "$SHELL_PATH"
-
-    echo "Done. Log out and back in (or start a new login shell) for the change to take effect."
-
-ghrk id:
+alias ghrk := add-gh-key
+# Add YubiKey SSH key for GitHub
+[arg('id', pattern='[0-9]+')]
+add-gh-key id:
     #!/usr/bin/env bash
     set -eo pipefail
     tmpdir="$(mktemp -d)"
@@ -75,10 +55,20 @@ ghrk id:
         USER_HOME="$HOME"
     fi
     SSH_DIR="$USER_HOME/.ssh"
+    SSH_CONFIG="$SSH_DIR/config"
+
+    if [ -e "$SSH_CONFIG" ] && grep -qxF "Host gh{{ id }}" "$SSH_CONFIG"; then
+        echo "Host gh{{ id }} already exists in $SSH_CONFIG" >&2
+        exit 1
+    fi
+    if [ -e "$SSH_DIR/$KEY_NAME" ]; then
+        echo "$SSH_DIR/$KEY_NAME already exists" >&2
+        exit 1
+    fi
 
     if [ ! -d "$SSH_DIR" ]; then
         mkdir "$SSH_DIR" 
-        chown "$TARGET_USER:$(id -gn "$TARGET_USER")" $SSH_DIR
+        chown "$TARGET_USER:$(id -gn "$TARGET_USER")" "$SSH_DIR"
     fi
     cd "$tmpdir"
     ssh-keygen -K
@@ -86,11 +76,11 @@ ghrk id:
     mv "$(find "$tmpdir" -maxdepth 1 -type f -name '*.pub' -print -quit)" "$SSH_DIR/$KEY_NAME.pub"
     chown "$TARGET_USER:$(id -gn "$TARGET_USER")" "$SSH_DIR/$KEY_NAME"*
 
-    if [ ! -d "$SSH_DIR/config" ]; then
-        touch "$SSH_DIR/config"
-        chown "$TARGET_USER:$(id -gn "$TARGET_USER")" "$SSH_DIR/config"
+    if [ ! -e "$SSH_CONFIG" ]; then
+        touch "$SSH_CONFIG"
+        chown "$TARGET_USER:$(id -gn "$TARGET_USER")" "$SSH_CONFIG"
     fi
-    cat << EOF >> $SSH_DIR/config
+    cat << EOF >> "$SSH_CONFIG"
     Host gh{{ id }}
         User git
         HostName github.com

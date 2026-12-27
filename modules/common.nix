@@ -74,11 +74,16 @@ in
       zj = "zellij";
       ji = "jjui";
       ff = "fastfetch";
+      utctime = "date -u +%Y-%m-%dT%H:%M:%SZ";
     };
 
     siteFunctions = {
       zja = ''
         zellij attach --create "''${1:-main}"
+      '';
+      ocp = ''
+        "$@" | tee >(${if isDarwin then "pbcopy" else "wl-copy"})
+        return ''${pipestatus[1]}
       '';
       justemplate = ''
         if [ ! -f .justfile ]; then cat << EOF > .justfile
@@ -91,6 +96,9 @@ in
             @\$EDITOR .justfile
         EOF
         fi
+      '';
+      simp = ''
+        opencode run -m opencode-go/deepseek-v4.1-flash#low -- "$*"
       '';
       jjco = ''
         local function_name="jjco"

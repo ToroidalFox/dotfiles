@@ -10,5 +10,5 @@ Home Manager flake for Linux (darwin stubbed out). Modules are wired in `flake.n
 - `modules/plasma.nix` — KDE Plasma config, shortcuts, and KWin link-farm; `full`.
 - `link-farm/` — Live-mutable configs symlinked out-of-store (`just-home/.justfile`, `kwin-modules/`, `mitos/`).
 - `functions/ocsb-gen.py` — `uv` script that scaffolds an `agent-sandbox` `flake.nix` for a new project.
-- `.justfile` — Task runner: `switch`, preset selection, `ghrk` (YubiKey SSH key + GitHub host).
+- `.justfile` — Task runner: `switch`, preset selection, `add-gh-key`/`ghrk` (YubiKey SSH key + GitHub host).
 - `extras/`, `PACKAGES.md` — Non-Nix notes and manually managed packages.
