@@ -25,6 +25,8 @@ in
     git
     jujutsu
     jjui
+    delta
+    less
     just
     just-lsp
     zellij
@@ -165,6 +167,16 @@ in
       user.email = "toroidalfox@gmail.com";
 
       revsets.log = "ancestors(@, 8) | ancestors(visible_heads(), 8) | ancestors(bookmarks(), 8) | ancestors(remote_bookmarks(), 8) | divergent()";
+
+      "--scope" = [
+        {
+          "--when" = { commands = ["diff"]; };
+          ui = {
+            diff-formatter = ":git";
+            pager = "delta --side-by-side";
+          };
+        }
+      ];
     };
   };
   programs.zellij = {
