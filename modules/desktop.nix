@@ -36,7 +36,10 @@
       env.TERM = "alacritty";
       terminal.shell = {
         program = "/usr/bin/env";
-        args = ["zsh" "--login"];
+        args = [
+          "zsh"
+          "--login"
+        ];
       };
       window = {
         option_as_alt = "Both";
@@ -49,8 +52,16 @@
         dimensions.lines = 36;
       };
       keyboard.bindings = [
-        {key = "Q"; mods = "Control"; action = "Quit";}
-        {key = "N"; mods = "Shift|Control"; action = "CreateNewWindow";}
+        {
+          key = "Q";
+          mods = "Control";
+          action = "Quit";
+        }
+        {
+          key = "N";
+          mods = "Shift|Control";
+          action = "CreateNewWindow";
+        }
       ];
 
       # breeze (dark)

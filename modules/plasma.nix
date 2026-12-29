@@ -1,7 +1,9 @@
 { config, ... }:
 
 let
-  link-farm = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/link-farm/${path}";
+  link-farm =
+    path:
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/link-farm/${path}";
 in
 {
   xdg.configFile."plasma-workspace/env/10-plasma-manager-qdbus-hack.sh" = {
@@ -28,14 +30,26 @@ in
       };
       kwin = {
         "view_actual_size" = "Meta+0";
-        "view_zoom_in" = ["Meta++" "Meta+="];
+        "view_zoom_in" = [
+          "Meta++"
+          "Meta+="
+        ];
         "view_zoom_out" = "Meta+-";
-        
-        "Window Close" = ["Alt+F4" "Ctrl+Q"];
+
+        "Window Close" = [
+          "Alt+F4"
+          "Ctrl+Q"
+        ];
         "Kill Window" = "Meta+Ctrl+Esc";
         "Overview" = "Meta+Tab";
-        "Switch One Desktop Down" = ["Meta+Ctrl+J" "Meta+Ctrl+Down"];
-        "Switch One Desktop Up" = ["Meta+Ctrl+K" "Meta+Ctrl+Up"];
+        "Switch One Desktop Down" = [
+          "Meta+Ctrl+J"
+          "Meta+Ctrl+Down"
+        ];
+        "Switch One Desktop Up" = [
+          "Meta+Ctrl+K"
+          "Meta+Ctrl+Up"
+        ];
         "Activate Window Demanding Attention" = "Meta+Ctrl+A";
 
         "karousel-window-toggle-floating" = "Meta+Space";
@@ -43,10 +57,22 @@ in
         "karousel-cycle-preset-widths" = "Meta+R";
         "karousel-cycle-preset-widths-reverse" = "Meta+Shift+R";
         # karousel focus
-        "karousel-focus-left" = ["Meta+H" "Meta+Left"];
-        "karousel-focus-down" = ["Meta+J" "Meta+Down"];
-        "karousel-focus-up" = ["Meta+K" "Meta+Up"];
-        "karousel-focus-right" = ["Meta+L" "Meta+Right"];
+        "karousel-focus-left" = [
+          "Meta+H"
+          "Meta+Left"
+        ];
+        "karousel-focus-down" = [
+          "Meta+J"
+          "Meta+Down"
+        ];
+        "karousel-focus-up" = [
+          "Meta+K"
+          "Meta+Up"
+        ];
+        "karousel-focus-right" = [
+          "Meta+L"
+          "Meta+Right"
+        ];
         "karousel-focus-start" = "Meta+Home";
         "karousel-focus-end" = "Meta+End";
         "karousel-focus-1" = "Meta+1";
@@ -59,10 +85,22 @@ in
         "karousel-focus-8" = "Meta+8";
         "karousel-focus-9" = "Meta+9";
         # karousel move
-        "karousel-window-move-left" = ["Meta+Shift+H" "Meta+Shift+Left"];
-        "karousel-window-move-down" = ["Meta+Shift+J" "Meta+Shift+Down"];
-        "karousel-window-move-up" = ["Meta+Shift+K" "Meta+Shift+Up"];
-        "karousel-window-move-right" = ["Meta+Shift+L" "Meta+Shift+Right"];
+        "karousel-window-move-left" = [
+          "Meta+Shift+H"
+          "Meta+Shift+Left"
+        ];
+        "karousel-window-move-down" = [
+          "Meta+Shift+J"
+          "Meta+Shift+Down"
+        ];
+        "karousel-window-move-up" = [
+          "Meta+Shift+K"
+          "Meta+Shift+Up"
+        ];
+        "karousel-window-move-right" = [
+          "Meta+Shift+L"
+          "Meta+Shift+Right"
+        ];
       };
       mediacontrol = {
         "pausemedia" = "Media Pause";
@@ -92,10 +130,16 @@ in
       "services/org.mozilla.firefox.desktop"._launch = "Meta+W";
       "services/org.kde.dolphin.desktop"._launch = "Meta+B";
       "services/org.kde.konsole.desktop".launch = "none";
-      "services/org.kde.krunner.desktop"._launch = ["Search" "Alt+F2"];
+      "services/org.kde.krunner.desktop"._launch = [
+        "Search"
+        "Alt+F2"
+      ];
       "services/org.kde.kscreen.desktop".ShowOSD = "Display";
       "services/org.kde.plasma-systemmonitor.desktop"._launch = "none";
-      "services/systemsettings.desktop".launch = ["Tools" "Meta+Shift+S"];
+      "services/systemsettings.desktop".launch = [
+        "Tools"
+        "Meta+Shift+S"
+      ];
       "services/Alacritty.desktop"._launch = "Meta+N";
     };
 
@@ -142,25 +186,37 @@ in
         widgets = [
           {
             kickoff = {
-              
+
             };
           }
           {
             systemMonitor = {
               displayStyle = "org.kde.ksysguard.barchart";
               sensors = [
-                { name = "cpu/all/usage"; color = "191,72,72"; label = "CPU"; }
-                { name = "memory/physical/usedPercent"; color = "72,191,72"; label = "RAM"; }
-                { name = "gpu/all/usage"; color = "72,72,191"; label = "GPU"; }
+                {
+                  name = "cpu/all/usage";
+                  color = "191,72,72";
+                  label = "CPU";
+                }
+                {
+                  name = "memory/physical/usedPercent";
+                  color = "72,191,72";
+                  label = "RAM";
+                }
+                {
+                  name = "gpu/all/usage";
+                  color = "72,72,191";
+                  label = "GPU";
+                }
               ];
               settings = {
                 Appearance.updateRateLimit = 1000;
               };
             };
           }
-          { panelSpacer = {}; }
+          { panelSpacer = { }; }
           {
-            iconTasks= {
+            iconTasks = {
               behavior = {
                 grouping.method = "none";
                 sortingMethod = "byHorizontalPosition";
@@ -169,7 +225,7 @@ in
               ];
             };
           }
-          { panelSpacer = {}; }
+          { panelSpacer = { }; }
           {
             systemTray.items = {
               shown = [
@@ -264,10 +320,10 @@ in
         powerButtonAction = "showLogoutScreen";
       };
       battery = {
-        
+
       };
       lowBattery = {
-        
+
       };
     };
   };
