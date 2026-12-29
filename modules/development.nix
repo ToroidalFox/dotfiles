@@ -2,6 +2,7 @@
   inputs,
   config,
   pkgs,
+  lib,
   username,
   isLinux,
   isDarwin,
@@ -41,6 +42,27 @@ in
         mold
       ]
     );
+
+  home.activation.rtkPluginCheck = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    # Warn when an rtk upgrade changes the OpenCode plugin template.
+    (
+      set +e
+      version="$(${pkgs.rtk}/bin/rtk --version 2>/dev/null)"
+      [ -n "$version" ] || exit 0
+      state_file="''${XDG_STATE_HOME:-$HOME/.local/state}/rtk/opencode-plugin-version"
+      previous="$(cat "$state_file" 2>/dev/null)"
+      [ "$version" != "$previous" ] || exit 0
+      plugin_file="''${XDG_CONFIG_HOME:-$HOME/.config}/opencode/plugins/rtk.ts"
+      if ${pkgs.rtk}/bin/rtk init -g --opencode --dry-run 2>/dev/null | grep -qi plugin; then
+        warnEcho "rtk: OpenCode plugin at $plugin_file differs from the $version template"
+        warnEcho "rtk: run 'rtk init -g --opencode' to refresh it"
+      fi
+      if [ -z "''${DRY_RUN:-}" ]; then
+        mkdir -p "$(dirname "$state_file")"
+        printf '%s\n' "$version" > "$state_file"
+      fi
+    ) || true
+  '';
 
   programs.cargo = {
     enable = true;
