@@ -10,7 +10,7 @@ in
     tombi
     # opencode
     rtk
-    codegraph
+    (codegraph.override { nodejs-slim = nodejs-slim_24; })
     rustToolchain
     rust-script
     clang
