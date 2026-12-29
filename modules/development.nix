@@ -24,6 +24,7 @@ in
       tombi
       opencode
       rtk # rtk init -g --opencode
+      android-cli # android init
       (codegraph.override { nodejs-slim = nodejs-slim_24; }) # codegraph install
       rustToolchain
       rust-script
@@ -60,6 +61,29 @@ in
       if [ -z "''${DRY_RUN:-}" ]; then
         mkdir -p "$(dirname "$state_file")"
         printf '%s\n' "$version" > "$state_file"
+      fi
+    ) || true
+  '';
+
+  home.activation.androidCliInit = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    # Run android init when the CLI version changes.
+    (
+      set +e
+      android="${pkgs.android-cli}/bin/android"
+      version="$($android --version 2>/dev/null)"
+      [ -n "$version" ] || exit 0
+      state_file="''${XDG_STATE_HOME:-$HOME/.local/state}/android-cli/init-version"
+      previous="$(cat "$state_file" 2>/dev/null)"
+      [ "$version" != "$previous" ] || exit 0
+      if [ -z "''${DRY_RUN:-}" ]; then
+        if output="$($android init 2>&1)"; then
+          mkdir -p "$(dirname "$state_file")"
+          printf '%s\n' "$version" > "$state_file"
+          noteEcho "android-cli: initialized $version"
+        else
+          warnEcho "android-cli: init failed for $version"
+          printf '%s\n' "$output" >&2
+        fi
       fi
     ) || true
   '';
