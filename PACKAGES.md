@@ -5,3 +5,4 @@ List of packages that are not manages by nix but frequently used
 - kdenlive
 - steam
 - jayjay
+- obs

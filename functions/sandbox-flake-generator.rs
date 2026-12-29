@@ -8,7 +8,6 @@
 //! toml = { version = "0.8", features = ["preserve_order"] }
 //! ```
 
-use std::collections::BTreeMap;
 use std::fmt;
 use std::fs;
 use std::io::{self, Write};
@@ -39,8 +38,6 @@ struct Cli {
     yes: bool,
     #[arg(long)]
     list: bool,
-    #[arg(long)]
-    tree: bool,
 
     /// Allow running nix commands inside the sandbox (implies --allow-unix-sockets)
     #[arg(long)]
@@ -569,7 +566,6 @@ fn print_guide(sets: &IndexMap<String, LoadedSet>) {
     print_sets(sets, "  ");
     println!();
     println!("Use 'default' to generate the base configuration only.");
-    println!("Use --tree to inspect filesystem access for the selected sets.");
     println!("A short preview is shown before writing; use -y to skip the prompt or --stdout to print the flake.");
     println!("Examples:");
     println!("  {name} rust");
@@ -577,135 +573,6 @@ fn print_guide(sets: &IndexMap<String, LoadedSet>) {
     println!("  {name} default");
     println!("  {name} --allow-nix rust");
     println!("  {name} --stdout rust");
-    println!("  {name} --tree rust");
-}
-
-#[derive(Default)]
-struct TreeNode {
-    labels: Vec<&'static str>,
-    children: BTreeMap<String, TreeNode>,
-}
-
-fn extend_path_rules<'a>(
-    rules: &mut Vec<(&'a str, &'static str)>,
-    paths: &'a [String],
-    label: &'static str,
-) {
-    for path in paths {
-        rules.push((path.as_str(), label));
-    }
-}
-
-fn split_path(path: &str) -> (String, Vec<String>) {
-    let trimmed = path.trim_end_matches('/');
-    if trimmed.is_empty() {
-        return ("/".to_string(), Vec::new());
-    }
-    if let Some(rest) = trimmed.strip_prefix('/') {
-        let parts = rest
-            .split('/')
-            .filter(|part| !part.is_empty())
-            .map(str::to_string)
-            .collect();
-        return ("/".to_string(), parts);
-    }
-    let mut parts = trimmed.split('/').filter(|part| !part.is_empty());
-    let root = parts.next().unwrap_or(".").to_string();
-    (root, parts.map(str::to_string).collect())
-}
-
-fn insert_path(roots: &mut BTreeMap<String, TreeNode>, path: &str, label: &'static str) {
-    let (root, parts) = split_path(path);
-    let mut node = roots.entry(root).or_default();
-    for part in parts {
-        node = node.children.entry(part).or_default();
-    }
-    if !node.labels.contains(&label) {
-        node.labels.push(label);
-    }
-}
-
-fn root_order(root: &str) -> u8 {
-    match root {
-        "/" => 0,
-        "$HOME" => 1,
-        "$PWD" => 2,
-        "~" => 3,
-        _ => 4,
-    }
-}
-
-fn render_tree_node(out: &mut String, node: &TreeNode, prefix: &str, connector: &str, name: &str) {
-    let labels = if node.labels.is_empty() {
-        String::new()
-    } else {
-        format!("  [{}]", node.labels.join(", "))
-    };
-    out.push_str(&format!("{prefix}{connector}{name}{labels}\n"));
-    let child_prefix = format!(
-        "{prefix}{}",
-        if connector == "└── " {
-            "    "
-        } else {
-            "│   "
-        }
-    );
-    let children: Vec<_> = node.children.iter().collect();
-    for (index, (child_name, child)) in children.iter().enumerate() {
-        let child_connector = if index + 1 == children.len() {
-            "└── "
-        } else {
-            "├── "
-        };
-        render_tree_node(out, child, &child_prefix, child_connector, child_name);
-    }
-}
-
-fn print_tree(assets: &Assets, selected: &[&LoadedSet]) -> Result<()> {
-    let all_sets: Vec<&LoadedSet> = std::iter::once(&assets.base)
-        .chain(selected.iter().copied())
-        .collect();
-    let platform = if cfg!(target_os = "macos") {
-        "darwin"
-    } else {
-        "linux"
-    };
-    let mut rules = Vec::new();
-    for set in &all_sets {
-        let config = &set.config;
-        extend_path_rules(&mut rules, &config.rw_dirs, "rw");
-        extend_path_rules(&mut rules, &config.rw_files, "rw");
-        extend_path_rules(&mut rules, &config.ro_dirs, "ro");
-        extend_path_rules(&mut rules, &config.ro_files, "ro");
-        extend_path_rules(&mut rules, &config.masked_dirs, "masked");
-        extend_path_rules(&mut rules, &config.masked_files, "masked");
-    }
-    let mut roots: BTreeMap<String, TreeNode> = BTreeMap::new();
-    for (path, label) in rules {
-        insert_path(&mut roots, path, label);
-    }
-    let mut out = format!("Filesystem access ({platform})\n");
-    let mut root_list: Vec<_> = roots.iter().collect();
-    root_list.sort_by(|a, b| {
-        root_order(a.0)
-            .cmp(&root_order(b.0))
-            .then_with(|| a.0.cmp(b.0))
-    });
-    for (index, (name, node)) in root_list.iter().enumerate() {
-        let connector = if index + 1 == root_list.len() {
-            "└── "
-        } else {
-            "├── "
-        };
-        render_tree_node(&mut out, node, "", connector, name);
-    }
-    out.push_str("Unlabeled paths are not granted by the selected sets.\n");
-    if let Err(err) = io::stdout().write_all(out.as_bytes()) {
-        if err.kind() != io::ErrorKind::BrokenPipe {
-            return Err(err.into());
-        }
-    }
-    Ok(())
 }
 
 fn preview(
@@ -783,12 +650,8 @@ fn main() -> Result<()> {
         return Ok(());
     }
 
-    let selected = select_sets(&assets, &cli.keys)?;
-    if cli.tree {
-        print_tree(&assets, &selected)?;
-        return Ok(());
-    }
     let nixfmt = require_nixfmt()?;
+    let selected = select_sets(&assets, &cli.keys)?;
     let options = SandboxOptions::from(&cli);
     let flake = format_nix(&render_flake(&assets, &selected, &options)?, &nixfmt)?;
 

@@ -7,11 +7,12 @@ let
 in
 {
   home.packages = with pkgs; [
-    flake-edit
     tombi
-    opencode
+    # opencode
     rtk
+    codegraph
     rustToolchain
+    rust-script
     clang
     clang-tools
     meson

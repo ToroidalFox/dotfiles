@@ -35,6 +35,7 @@ in
     tombi
     nixd
     nil
+    nixfmt
     btop
     eza
     trash-cli
