@@ -1,0 +1,54 @@
+description = "Always included: OpenCode dirs, common tools, OpenCode/search domains, and browser profile masks"
+
+allowed_packages = [
+  "pkgs.zsh",
+  "pkgs.starship",
+  "pkgs.eza",
+  "pkgs.bat",
+]
+
+rw_dirs = [
+  "$HOME/.config/opencode",
+  "$HOME/.local/share/opencode",
+  "$HOME/.local/state/opencode",
+  "$HOME/.cache/opencode",
+]
+
+masked_dirs = [
+  "$HOME/.config/chromium",
+  "$HOME/.config/google-chrome",
+  "$HOME/.cache/chromium",
+  "$HOME/.cache/google-chrome",
+  "$HOME/.mozilla",
+  "$HOME/.cache/mozilla",
+  "$HOME/.var/app/org.chromium.Chromium",
+  "$HOME/.var/app/com.google.Chrome",
+  "$HOME/.var/app/org.mozilla.firefox",
+  "$HOME/snap/chromium",
+  "$HOME/snap/firefox",
+  "$HOME/Library/Application Support/Chromium",
+  "$HOME/Library/Application Support/Google/Chrome",
+  "$HOME/Library/Application Support/Firefox",
+  "$HOME/Library/Caches/Chromium",
+  "$HOME/Library/Caches/Google/Chrome",
+  "$HOME/Library/Caches/Firefox",
+]
+
+masked_files = [
+  "$HOME/Library/Preferences/org.chromium.Chromium.plist",
+  "$HOME/Library/Preferences/com.google.Chrome.plist",
+  "$HOME/Library/Preferences/org.mozilla.firefox.plist",
+]
+
+[flake_inputs]
+nixpkgs = "github:NixOS/nixpkgs/nixos-unstable"
+agent-sandbox = "github:archie-judd/agent-sandbox.nix"
+
+[allowed_domains]
+"opencode.ai" = "*"
+"mcp.exa.ai" = ["GET", "HEAD", "POST"]
+"mcp.firecrawl.dev" = ["GET", "HEAD", "POST"]
+"search.parallel.ai" = ["GET", "HEAD", "POST"]
+"agent.tinyfish.ai" = ["GET", "HEAD", "POST"]
+"api.tavily.com" = ["GET", "HEAD", "POST"]
+"raw.githubusercontent.com" = ["GET", "HEAD"]

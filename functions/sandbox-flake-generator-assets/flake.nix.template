@@ -1,0 +1,64 @@
+{
+  inputs = @@INPUTS@@;
+
+  outputs =
+    { nixpkgs, agent-sandbox, ... }@inputs:
+    let
+      forAllSystems = nixpkgs.lib.genAttrs [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+      ];
+
+      overlays = @@OVERLAYS@@;
+
+      pkgsFor = system: import nixpkgs {
+        inherit system;
+        overlays = overlays;
+      };
+
+      perSystem =
+        system:
+        let
+          pkgs = pkgsFor system;
+          sbx = agent-sandbox.lib.${system};
+
+@@SET_BLOCKS@@
+
+          opencode-sandboxed = sbx.mkSandbox {
+            pkg = pkgs.opencode;
+            binName = "opencode";
+            outName = "sandboxed-opencode";
+@@SANDBOX@@
+          };
+        in
+        {
+@@INHERIT@@
+        };
+    in
+    {
+      devShells = forAllSystems (
+        system:
+        let
+          s = perSystem system;
+        in
+        {
+          default = s.pkgs.mkShell {
+            packages = [ s.opencode-sandboxed ];
+            shellHook = "exec zsh";
+          };
+        }
+      );
+
+      packages = forAllSystems (
+        system:
+        let
+          s = perSystem system;
+        in
+        {
+          # Add packages to build with `nix build`, e.g.:
+          # default = s.pkgs.callPackage ./package.nix { };
+        }
+      );
+    };
+}

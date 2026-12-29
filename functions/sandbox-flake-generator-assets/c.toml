@@ -1,0 +1,15 @@
+description = "C/C++ toolchain: clang, build tools, pkg-config, and mold on Linux"
+
+allowed_packages = [
+  "pkgs.clang",
+  "pkgs.clang-tools",
+  "pkgs.gnumake",
+  "pkgs.cmake",
+  "pkgs.meson",
+  "pkgs.ninja",
+  "pkgs.pkg-config",
+]
+
+allowed_packages_linux = [
+  "pkgs.mold",
+]

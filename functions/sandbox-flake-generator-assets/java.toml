@@ -1,0 +1,23 @@
+description = "Java toolchain, Maven/Gradle caches, and proxy trust"
+
+java_proxy_integration = true
+
+allowed_packages = [
+  "pkgs.jdk",
+  "pkgs.maven",
+  "pkgs.gradle",
+]
+
+rw_dirs = [
+  "$HOME/.m2",
+  "$HOME/.gradle",
+]
+
+[allowed_domains]
+"repo.maven.apache.org" = ["GET", "HEAD"]
+"repo1.maven.org" = ["GET", "HEAD"]
+"plugins.gradle.org" = ["GET", "HEAD"]
+"plugins-artifacts.gradle.org" = ["GET", "HEAD"]
+"services.gradle.org" = ["GET", "HEAD"]
+"dl.google.com" = ["GET", "HEAD"]
+"maven.google.com" = ["GET", "HEAD"]

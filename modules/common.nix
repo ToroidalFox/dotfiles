@@ -76,6 +76,7 @@ in
       zj = "zellij";
       ji = "jjui";
       ff = "fastfetch";
+      agent-sandbox-flake-gen = "rust-script ${config.home.homeDirectory}/.dotfiles/functions/sandbox-flake-generator.rs";
       utctime = "date -u +%Y-%m-%dT%H:%M:%SZ";
     };
 

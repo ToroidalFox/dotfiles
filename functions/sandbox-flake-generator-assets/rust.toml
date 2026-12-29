@@ -1,0 +1,35 @@
+description = "Rust toolchain, clang/mold linking, cargo cache/config, and crates.io"
+
+overlays = [
+  "(import inputs.rust-overlay)",
+]
+
+allowed_packages = [
+  "rustToolchain",
+  "pkgs.stdenv.cc",
+  "pkgs.clang",
+]
+
+allowed_packages_linux = [
+  "pkgs.mold",
+]
+
+rw_dirs = [
+  "$HOME/.cache/cargo",
+]
+
+ro_files = [
+  "$HOME/.cargo/config.toml",
+]
+
+[flake_inputs]
+rust-overlay = "github:oxalica/rust-overlay"
+
+[definitions]
+rustToolchain = 'pkgs.rust-bin.stable.latest.default.override { extensions = [ "rust-src" "rust-analyzer" ]; }'
+
+[env]
+CARGO_HOME = "$HOME/.cache/cargo"
+
+[allowed_domains]
+"crates.io" = ["GET", "HEAD"]
