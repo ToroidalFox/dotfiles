@@ -216,6 +216,72 @@ in
         presetWidths = "60%, 92%, 100%, 46%";
         scrollingGrouped = true;
         scrollingLazy = false;
+        windowRules = ''
+          [
+              {
+                  "class": "org\\.mozilla\\.firefox",
+                  "caption": "Picture-in-Picture",
+                  "tile": false
+              },
+              {
+                  "class": "(org\\.kde\\.)?plasmashell",
+                  "tile": false
+              },
+              {
+                  "class": "(org\\.kde\\.)?polkit-kde-authentication-agent-1",
+                  "tile": false
+              },
+              {
+                  "class": "(org\\.kde\\.)?kded6",
+                  "tile": false
+              },
+              {
+                  "class": "(org\\.kde\\.)?kcalc",
+                  "tile": false
+              },
+              {
+                  "class": "(org\\.kde\\.)?kfind",
+                  "tile": true
+              },
+              {
+                  "class": "(org\\.kde\\.)?kruler",
+                  "tile": false
+              },
+              {
+                  "class": "(org\\.kde\\.)?krunner",
+                  "tile": false
+              },
+              {
+                  "class": "(org\\.kde\\.)?yakuake",
+                  "tile": false
+              },
+              {
+                  "class": "wl-copy|wl-paste",
+                  "caption": "wl-clipboard",
+                  "tile": false
+              },
+              {
+                  "class": "steam",
+                  "caption": "Steam Big Picture Mode",
+                  "tile": false
+              },
+              {
+                  "class": "zoom",
+                  "caption": "Zoom Cloud Meetings|zoom|zoom <2>",
+                  "tile": false
+              },
+              {
+                  "class": "jetbrains-.*",
+                  "caption": "splash",
+                  "tile": false
+              },
+              {
+                  "class": "jetbrains-.*",
+                  "caption": "Unstash Changes|Paths Affected by stash@.*",
+                  "tile": true
+              }
+          ]
+        '';
       };
     };
 
