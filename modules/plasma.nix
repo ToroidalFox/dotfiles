@@ -162,6 +162,24 @@ in
       };
     };
 
+    configFile."kwinrc" = {
+      Plugins = {
+        karouselEnabled = true;
+        kwin4_effect_geometry_changeEnabled = true;
+      };
+      "Script-karousel" = {
+        gapsInnerHorizontal = 4;
+        gapsInnerVertical = 4;
+        gapsOuterBottom = 4;
+        gapsOuterLeft = 4;
+        gapsOuterRight = 4;
+        gapsOuterTop = 4;
+        presetWidths = "60%, 92%, 100%, 46%";
+        scrollingGrouped = true;
+        scrollingLazy = false;
+      };
+    };
+
     kscreenlocker = {
       autoLock = false;
       timeout = 60;
