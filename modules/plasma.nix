@@ -233,7 +233,7 @@ in
       {
         location = if topbar then "top" else "bottom";
         lengthMode = "fill";
-        height = 38;
+        height = if topbar then 37 else 38;
         floating = false;
         alignment = "center";
         opacity = "translucent";
