@@ -45,14 +45,22 @@
         min = {
           development = false;
           desktop = false;
+          topbar = false;
         };
         dev = {
           development = true;
           desktop = false;
+          topbar = false;
         };
         full = {
           development = true;
           desktop = true;
+          topbar = false;
+        };
+        full-topbar = {
+          development = true;
+          desktop = true;
+          topbar = true;
         };
       };
 
@@ -61,6 +69,7 @@
         let
           isLinux = true;
           isDarwin = false;
+          topbar = preset.topbar;
         in
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
@@ -74,6 +83,7 @@
               username
               isLinux
               isDarwin
+              topbar
               ;
           };
           modules = [

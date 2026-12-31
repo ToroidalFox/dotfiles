@@ -6,7 +6,7 @@ default:
 edit:
     @$EDITOR .justfile
 
-presets := 'min|dev|full'
+presets := 'min|dev|full|full-topbar'
 preset-file-path := home_dir() + "/.d-tox-preset"
 preset-name := if path_exists(preset-file-path) == "true" { trim(read(preset-file-path)) } else { "min" }
 flake-target := if os() == "macos" { "darwin" } else { "linux" }

@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, topbar, ... }:
 
 let
   link-farm =
@@ -202,7 +202,7 @@ in
 
     panels = [
       {
-        location = "bottom";
+        location = if topbar then "top" else "bottom";
         lengthMode = "fill";
         height = 38;
         floating = false;
