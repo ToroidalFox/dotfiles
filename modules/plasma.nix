@@ -42,6 +42,7 @@ in
         ];
         "Kill Window" = "Meta+Ctrl+Esc";
         "Overview" = "Meta+Tab";
+        "Walk Through Windows" = "Alt+Tab";
         "Switch One Desktop Down" = [
           "Meta+Ctrl+J"
           "Meta+Ctrl+Down"
