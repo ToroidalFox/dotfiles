@@ -1,4 +1,4 @@
-{ config, topbar, ... }:
+{ config, lib, pkgs, topbar, ... }:
 
 let
   link-farm =
@@ -17,6 +17,26 @@ in
   programs.plasma = {
     enable = true;
 
+    # plasma-manager's autostart script can run before plasmashell exposes
+    # evaluateScript, deleting the panel config and leaving the default panel.
+    startup.autostart.entries = lib.mkForce [
+      (pkgs.writeText "plasma-manager-autostart.desktop" ''
+        [Desktop Entry]
+        Type=Application
+        Name=Plasma Manager theme application
+        Exec=${pkgs.writeShellScript "plasma-manager-autostart" ''
+          for _ in $(seq 1 300); do
+            if qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "1" >/dev/null 2>&1; then
+              exec "$HOME/.local/share/plasma-manager/run_all.sh"
+            fi
+            sleep 0.2
+          done
+          echo "plasmashell did not become ready; skipping plasma-manager startup scripts" >&2
+        ''}
+        X-KDE-autostart-condition=ksmserver
+      '')
+    ];
+
     input.keyboard = {
       repeatDelay = 300;
       repeatRate = 40;
@@ -27,6 +47,9 @@ in
       plasmashell = {
         "show-on-mouse-pos" = "Meta+Ctrl+Shift+V";
         "manage activities" = "none";
+      };
+      ksmserver = {
+        "Lock Session" = "none";
       };
       kwin = {
         "view_actual_size" = "Meta+0";
@@ -164,6 +187,10 @@ in
     };
 
     configFile."kwinrc" = {
+      # 9 = ElectricNone: disable the default top-left hot corner that opens Overview
+      "Effect-overview" = {
+        BorderActivate = 9;
+      };
       "Effect-translucency" = {
         MoveResize = 80;
         Dialogs = 100;
@@ -212,107 +239,130 @@ in
         hiding = "none";
         # look into /usr/share/plasma/plasmoids for widget names
         # for widget configs, https://github.com/nix-community/plasma-manager/blob/trunk/modules/widgets or ~/.config/plasma-org.kde.plasma.desktop-appletsrc
-        widgets = [
-          {
-            kickoff = {
+        widgets =
+          [
+            {
+              kickoff = {
 
-            };
-          }
-          {
-            systemMonitor = {
-              displayStyle = "org.kde.ksysguard.barchart";
-              sensors = [
-                {
-                  name = "cpu/all/usage";
-                  color = "191,72,72";
-                  label = "CPU";
-                }
-                {
-                  name = "memory/physical/usedPercent";
-                  color = "72,191,72";
-                  label = "RAM";
-                }
-                {
-                  name = "gpu/all/usage";
-                  color = "72,72,191";
-                  label = "GPU";
-                }
-              ];
-              settings = {
-                Appearance.updateRateLimit = 1000;
               };
-            };
-          }
-          { panelSpacer = { }; }
-          {
-            iconTasks = {
-              behavior = {
-                grouping.method = "none";
-                sortingMethod = "byHorizontalPosition";
+            }
+            {
+              systemMonitor = {
+                displayStyle = "org.kde.ksysguard.barchart";
+                sensors = [
+                  {
+                    name = "cpu/all/usage";
+                    color = "191,72,72";
+                    label = "CPU";
+                  }
+                  {
+                    name = "memory/physical/usedPercent";
+                    color = "72,191,72";
+                    label = "RAM";
+                  }
+                  {
+                    name = "gpu/all/usage";
+                    color = "72,72,191";
+                    label = "GPU";
+                  }
+                ];
+                settings = {
+                  Appearance.updateRateLimit = 1000;
+                };
               };
-              launchers = [
-              ];
-            };
-          }
-          { panelSpacer = { }; }
-          {
-            systemTray.items = {
-              shown = [
-                "org.kde.plasma.volume"
-                "org.kde.plasma.networkmanagement"
-                "org.kde.plasma.bluetooth"
-                "org.kde.plasma.notifications"
-                "org.kde.plasma.keyboardindicator"
-                "org.kde.kdeconnect"
+            }
+          ]
+          # topbar keeps the task manager left-aligned right next to the monitor
+          ++ (
+            if topbar then
+              [
+                {
+                  iconTasks = {
+                    behavior = {
+                      grouping.method = "none";
+                      sortingMethod = "byHorizontalPosition";
+                    };
+                    launchers = [
+                    ];
+                  };
+                }
+                { panelSpacer = { }; }
+              ]
+            else
+              [
+                { panelSpacer = { }; }
+                {
+                  iconTasks = {
+                    behavior = {
+                      grouping.method = "none";
+                      sortingMethod = "byHorizontalPosition";
+                    };
+                    launchers = [
+                    ];
+                  };
+                }
+                { panelSpacer = { }; }
+              ]
+          )
+          ++ [
+            {
+              systemTray.items = {
+                shown = [
+                  "org.kde.plasma.volume"
+                  "org.kde.plasma.networkmanagement"
+                  "org.kde.plasma.bluetooth"
+                  "org.kde.plasma.notifications"
+                  "org.kde.plasma.keyboardindicator"
+                  "org.kde.kdeconnect"
 
-                # StatusNotifier apps
-                "steam"
-                "KeePassXC"
-                "overgrive"
-              ];
-              hidden = [
-                "org.kde.plasma.dwellclicker"
-                "org.kde.plasma.vault"
-                "org.kde.plasma.keyboardlayout"
-                "org.kde.plasma.mediacontroller"
-                "org.kde.plasma.manage-inputmethod"
-                "org.kde.plasma.clipboard"
+                  # StatusNotifier apps
+                  "steam"
+                  "KeePassXC"
+                  "overgrive"
+                ];
+                hidden = [
+                  "org.kde.plasma.dwellclicker"
+                  "org.kde.plasma.vault"
+                  "org.kde.plasma.keyboardlayout"
+                  "org.kde.plasma.mediacontroller"
+                  "org.kde.plasma.manage-inputmethod"
+                  "org.kde.plasma.clipboard"
 
-                # StatusNotifier apps
-                "Sunshine"
-              ];
-              extra = [
-                # buggy mess workaround for shown&extra
-                "org.kde.plasma.volume"
-                "org.kde.plasma.networkmanagement"
-                "org.kde.plasma.bluetooth"
-                "org.kde.plasma.mediacontroller"
-                "org.kde.plasma.notifications"
-                "org.kde.plasma.manage-inputmethod"
-                "org.kde.plasma.keyboardindicator"
-                "org.kde.kdeconnect"
+                  # StatusNotifier apps
+                  "Sunshine"
+                ];
+                extra = [
+                  # buggy mess workaround for shown&extra
+                  "org.kde.plasma.volume"
+                  "org.kde.plasma.networkmanagement"
+                  "org.kde.plasma.bluetooth"
+                  "org.kde.plasma.mediacontroller"
+                  "org.kde.plasma.notifications"
+                  "org.kde.plasma.manage-inputmethod"
+                  "org.kde.plasma.keyboardindicator"
+                  "org.kde.kdeconnect"
 
-                # extra
-                "org.kde.plasma.clipboard"
-                "org.kde.plasma.battery"
-                "org.kde.plasma.cameraindicator"
-                "org.kde.plasma.printmanager"
-                "org.kde.plasma.brightness"
-                "org.kde.plasma.devicenotifier"
-                "org.kde.plasma.kscreen"
-              ];
-              configs = {
-                battery.showPercentage = true;
+                  # extra
+                  "org.kde.plasma.clipboard"
+                  "org.kde.plasma.battery"
+                  "org.kde.plasma.cameraindicator"
+                  "org.kde.plasma.printmanager"
+                  "org.kde.plasma.brightness"
+                  "org.kde.plasma.devicenotifier"
+                  "org.kde.plasma.kscreen"
+                ];
+                configs = {
+                  battery.showPercentage = true;
+                };
               };
-            };
-          }
-          {
-            digitalClock = {
-              time.format = "24h";
-              date.format = "isoDate";
-            };
-          }
-        ];
+            }
+            {
+              digitalClock = {
+                time.format = "24h";
+                date.format = "isoDate";
+              };
+            }
+          ];
       }
     ];
 
@@ -342,6 +392,7 @@ in
     powerdevil = {
       AC = {
         autoSuspend.action = "nothing";
+        whenLaptopLidClosed = "sleep";
         dimDisplay.enable = true;
         dimDisplay.idleTimeout = 1800; # 30min
         turnOffDisplay.idleTimeout = 7200; # 2hr
@@ -349,7 +400,8 @@ in
         powerButtonAction = "showLogoutScreen";
       };
       battery = {
-
+        autoSuspend.action = "nothing";
+        whenLaptopLidClosed = "sleep";
       };
       lowBattery = {
 
