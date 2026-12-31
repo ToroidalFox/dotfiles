@@ -13,29 +13,30 @@ in
     '';
   };
   home.file.".local/share/kwin".source = link-farm "kwin-modules/.local/share/kwin";
+
+  # plasma-manager's autostart script can run before plasmashell exposes
+  # evaluateScript, deleting the panel config and leaving the default panel.
+  xdg.autostart.entries = lib.mkForce [
+    (pkgs.writeText "plasma-manager-autostart.desktop" ''
+      [Desktop Entry]
+      Type=Application
+      Name=Plasma Manager theme application
+      Exec=${pkgs.writeShellScript "plasma-manager-autostart" ''
+        for _ in $(seq 1 300); do
+          if qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "1" >/dev/null 2>&1; then
+            exec "$HOME/.local/share/plasma-manager/run_all.sh"
+          fi
+          sleep 0.2
+        done
+        echo "plasmashell did not become ready; skipping plasma-manager startup scripts" >&2
+      ''}
+      X-KDE-autostart-condition=ksmserver
+    '')
+  ];
+
   # home.packages = [ pkgs.kdePackages.qttools ];
   programs.plasma = {
     enable = true;
-
-    # plasma-manager's autostart script can run before plasmashell exposes
-    # evaluateScript, deleting the panel config and leaving the default panel.
-    startup.autostart.entries = lib.mkForce [
-      (pkgs.writeText "plasma-manager-autostart.desktop" ''
-        [Desktop Entry]
-        Type=Application
-        Name=Plasma Manager theme application
-        Exec=${pkgs.writeShellScript "plasma-manager-autostart" ''
-          for _ in $(seq 1 300); do
-            if qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "1" >/dev/null 2>&1; then
-              exec "$HOME/.local/share/plasma-manager/run_all.sh"
-            fi
-            sleep 0.2
-          done
-          echo "plasmashell did not become ready; skipping plasma-manager startup scripts" >&2
-        ''}
-        X-KDE-autostart-condition=ksmserver
-      '')
-    ];
 
     input.keyboard = {
       repeatDelay = 300;
