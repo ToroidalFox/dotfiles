@@ -163,6 +163,16 @@ in
     };
 
     configFile."kwinrc" = {
+      "Effect-translucency" = {
+        MoveResize = 80;
+        Dialogs = 100;
+        Inactive = 90;
+        ComboboxPopups = 100;
+        Menus = 100;
+        DropdownMenus = 100;
+        PopupMenus = 100;
+        TornOffMenus = 100;
+      };
       Plugins = {
         karouselEnabled = true;
         kwin4_effect_geometry_changeEnabled = true;
